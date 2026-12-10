@@ -1,4 +1,4 @@
-irodaxon
+<Saidovaning.html></Saidovaning.html>
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -49,6 +49,8 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:14px}
 </style>
 </head>
 <body>
+<div id="err" style="display:none;background:#b91c1c;color:#fff;padding:10px 14px;font:14px/1.4 system-ui,sans-serif"></div>
+<script>window.onerror=function(m,u,l){var d=document.getElementById("err");d.style.display="block";d.textContent="Dastur xatosi: "+m+" (qator "+l+")";};</script>
 <div class="hero"><div class="wrap">
 <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><path d="M68 10L34 66h22l-6 44 36-60H62z" fill="#ffd166"/></svg>
 <div><h1>Fizika — 8-sinf</h1><p>Elektr hodisalari: mavzular, simulyatsiyalar, nazorat va BSB / CHSB</p></div>
@@ -80,10 +82,10 @@ var T=[
   s+='<circle cx="'+x1+'" cy="55" r="13" fill="'+col(v.a)+'"/><circle cx="'+x2+'" cy="55" r="13" fill="'+col(v.b)+'"/>';
   s+='<text x="'+x1+'" y="60" text-anchor="middle" fill="#fff" font-size="16">'+(v.a>0?"+":v.a<0?"−":"0")+'</text><text x="'+x2+'" y="60" text-anchor="middle" fill="#fff" font-size="16">'+(v.b>0?"+":v.b<0?"−":"0")+'</text>';
   if(F>0){var m=same?L:Math.max(6,Math.min(L,(x2-x1)/2-18)),l="stroke=\"#f59e0b\" stroke-width=\"3\" marker-end=\"url(#ah)\"";
-   if(same){s+='<line x1="'+(x1-16)+'" y1="55" x2="'+(x1-16-m)+'" y2="55" '+l+'/><line x1="'+(x2+16)+'" y1="55" x2="'+(x2+16+m)+'" y2="55" '+l+'/>';}
-   else{s+='<line x1="'+(x1+16)+'" y1="55" x2="'+(x1+16+m)+'" y2="55" '+l+'/><line x1="'+(x2-16)+'" y1="55" x2="'+(x2-16-m)+'" y2="55" '+l+'/>';}}
 
-s+='<line x1="'+x1+'" y1="95" x2="'+x2+'" y2="95" stroke="currentColor" stroke-width="1.5"/><text x="'+((x1+x2)/2)+'" y="90" text-anchor="middle" fill="currentColor" font-size="12">r = '+v.r+' sm</text>';
+if(same){s+='<line x1="'+(x1-16)+'" y1="55" x2="'+(x1-16-m)+'" y2="55" '+l+'/><line x1="'+(x2+16)+'" y1="55" x2="'+(x2+16+m)+'" y2="55" '+l+'/>';}
+   else{s+='<line x1="'+(x1+16)+'" y1="55" x2="'+(x1+16+m)+'" y2="55" '+l+'/><line x1="'+(x2-16)+'" y1="55" x2="'+(x2-16-m)+'" y2="55" '+l+'/>';}}
+  s+='<line x1="'+x1+'" y1="95" x2="'+x2+'" y2="95" stroke="currentColor" stroke-width="1.5"/><text x="'+((x1+x2)/2)+'" y="90" text-anchor="middle" fill="currentColor" font-size="12">r = '+v.r+' sm</text>';
   return [s,["F = "+K(F,F<0.01?5:3)+" N",F==0?"Zaryad yo‘q — kuch ta’sir qilmaydi":same?"Bir xil ishora — itarishadi":"Har xil ishora — tortishadi"]];}},
 
 {k:"toki|tok_|tok-|om-|om_|ampermetr",n:"Elektr toki. Om qonuni",a:"#d97706",b:"#facc15",
@@ -112,10 +114,10 @@ s+='<line x1="'+x1+'" y1="95" x2="'+x2+'" y2="95" stroke="currentColor" stroke-w
  i:'<rect x="4" y="24" width="18" height="16" fill="#fff"/><rect x="40" y="24" width="18" height="16" fill="#fff"/><path d="M0 32h4M22 32h18M58 32h6" stroke="#fff" stroke-width="3"/>',
  d:"Ketma-ket ulashda tok hamma joyda bir xil, kuchlanishlar qo‘shiladi. Parallel ulashda kuchlanish bir xil, toklar qo‘shiladi.",
  f:["R = R₁ + R₂","1/R = 1/R₁ + 1/R₂","U = U₁ + U₂","I = I₁ + I₂"],
- x:"Uydagi rozetkalar parallel ulanadi, shuning uchun har bir asbobga 220 V tushadi va birini o‘chirsangiz, boshqasi ishlayveradi.",
- c:[["m","Ulanish turi","sel",["Ketma-ket","Parallel"],0],["u","Kuchlanish U (V)",1,24,12,1],["a","R₁ (Ω)",1,50,10,1],["b","R₂ (Ω)",1,50,20,1]],
 
-g:function(v){var ser=v.m==0,R,I,l,s='<g fill="var(--sv)" stroke="currentColor" stroke-width="2">';
+x:"Uydagi rozetkalar parallel ulanadi, shuning uchun har bir asbobga 220 V tushadi va birini o‘chirsangiz, boshqasi ishlayveradi.",
+ c:[["m","Ulanish turi","sel",["Ketma-ket","Parallel"],0],["u","Kuchlanish U (V)",1,24,12,1],["a","R₁ (Ω)",1,50,10,1],["b","R₂ (Ω)",1,50,20,1]],
+ g:function(v){var ser=v.m==0,R,I,l,s='<g fill="var(--sv)" stroke="currentColor" stroke-width="2">';
   if(ser){R=v.a+v.b;I=v.u/R;l=["R = R₁ + R₂ = "+K(R,1)+" Ω","I = "+K(I,2)+" A (ikkalasida bir xil)","U₁ = "+K(I*v.a,1)+" V,  U₂ = "+K(I*v.b,1)+" V"];
    s+='<path d="M20 55H70M130 55H170M230 55H280" fill="none"/><rect x="70" y="43" width="60" height="24"/><rect x="170" y="43" width="60" height="24"/></g><text x="100" y="60" text-anchor="middle" fill="currentColor" font-size="12">R₁</text><text x="200" y="60" text-anchor="middle" fill="currentColor" font-size="12">R₂</text>';}
   else{R=v.a*v.b/(v.a+v.b);I=v.u/R;l=["R = "+K(R,2)+" Ω (har doim kichik qarshilikdan kam)","I₁ = "+K(v.u/v.a,2)+" A,  I₂ = "+K(v.u/v.b,2)+" A","I = I₁ + I₂ = "+K(I,2)+" A"];
@@ -140,12 +142,12 @@ var N={k:"bsb|chsb|test|nazorat|chorak",n:"Nazorat, BSB va CHSB",a:"#be123c",b:"
 var O={n:"Boshqa fayllar (to‘liq kurs va boshqalar)",a:"#475569",b:"#94a3b8",i:'<rect x="14" y="10" width="36" height="44" rx="3" fill="#fff"/>',d:"Boshqa bo‘limlarga tushmagan fayllar.",f:[],x:""};
 
 var FALLBACK=["Fizika-8-sinf.html","Iroda (1).html","Iroda (2).html","Iroda (3).html","Iroda.html","dilzoda.html","elektr-toliq-kurs (4).html","elektr-toliq-kurs (5).html","elektr-zaryad.html","fizika_8_BSB_1-chorak.html","index-8sinf-choraklar (1) (1).html","index-8sinf-choraklar (1).html","index-8sinf-choraklar.html","kulon_qonuni.html","marhabo.html"];
+
 var files=[];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
 function stem(n){return n.replace(/\.html?$/i,"");}
 function nice(n){var v="",s=stem(n),m=s.match(/\s*\((\d+)\)\s*$/);if(m){v=m[1];s=s.replace(/\s*\(\d+\)\s*$/,"");}
-
-s=s.replace(/[_-]+/g," ").trim();return [s.charAt(0).toUpperCase()+s.slice(1),v];}
+  s=s.replace(/[_-]+/g," ").trim();return [s.charAt(0).toUpperCase()+s.slice(1),v];}
 function cardOf(n){var s=stem(n).toLowerCase();if(/^index/.test(s))return 6;
   for(var i=0;i<5;i++)if(new RegExp(T[i].k).test(s))return i;
   return new RegExp(N.k).test(s)?5:6;}
@@ -187,14 +189,12 @@ function render(){
     var d=el("details");d.open=!!q&&vis.length>0;d.appendChild(el("summary","","Darslar ro‘yxati"));
     if(!vis.length)d.appendChild(el("p","none","Hozircha fayl yo‘q."));
     else{var ul=el("ul");vis.forEach(function(f){var li=el("li"),a=el("a");a.href=encodeURIComponent(f.name);a.textContent=f.t;if(f.v)a.appendChild(el("small","","nusxa "+f.v));li.appendChild(a);ul.appendChild(li);});d.appendChild(ul);}
-    c.appendChild(d);g.appendChild(c);});
+
+c.appendChild(d);g.appendChild(c);});
 }
 function setup(names,note){
-
-files=names.filter(function(n){return /\.html?$/i.test(n)&&n.toLowerCase()!=="index.html";}).map(function(n){var t=nice(n);return {name:n,t:t[0],v:t[1],c:cardOf(n)};});
+  files=names.filter(function(n){return /\.html?$/i.test(n)&&n.toLowerCase()!=="index.html";}).map(function(n){var t=nice(n);return {name:n,t:t[0],v:t[1],c:cardOf(n)};});
   document.getElementById("foot").textContent=note;render();}
 document.getElementById("q").addEventListener("input",render);
-(function(){var h=location.hostname,p=location.pathname.split("/").filter(Boolean),pg=h.slice(-10)===".github.io";
-  var o=pg?h.split(".")[0]:OWNER,r=(pg&&p.length)?p[0]:REPO;
-  fetch("https://api.github.com/repos/"+o+"/"+r+"/contents").then(function(x){if(!x.ok)throw x.status;return x.json();})
-  .then(function(it){setup(it.filter(function(i){return i.type==="file";}).map(function(i){return i.name;}),"Ro‘yxat 
+setup(FALLBACK,"Ro‘yxat yangilanmoqda…");
+(function(){if(typeof fetch!=="function")return;var h=location.hostname,p=location.pa
