@@ -1,0 +1,189 @@
+irodaxon umumiy html fayl
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fizika — 8-sinf: Elektr hodisalari</title>
+<style>
+:root{--bg:#f1f4fb;--card:#fff;--tx:#141b34;--mu:#5a6482;--bd:#dde3f2;--sv:#f7f9ff}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1226;--card:#161d3a;--tx:#eaeefc;--mu:#9ba6cb;--bd:#2a3460;--sv:#101733}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px 40px}
+.hero{background:linear-gradient(135deg,#0f2a6b,#6d28d9 60%,#f59e0b);color:#fff;padding:calc(24px + env(safe-area-inset-top)) 0 28px}
+.hero .wrap{display:flex;align-items:center;gap:14px;padding-bottom:0}
+.hero h1{margin:0;font-size:27px;line-height:1.15}.hero p{margin:6px 0 0;opacity:.92;font-size:15px}
+.hero svg{width:104px;height:104px;flex:none}
+@media(max-width:480px){.hero svg{width:76px;height:76px}.hero h1{font-size:22px}}
+#q{width:100%;margin:16px 0 0;padding:12px 14px;font-size:16px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}
+:focus-visible{outline:2px solid #6d8bff;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:12px;padding:14px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b))}
+.ch svg{width:52px;height:52px;flex:none}.ch h2{margin:0;font-size:19px;line-height:1.2}.ch small{opacity:.9}
+.info{padding:12px 14px;font-size:14.5px}.info p{margin:0 0 8px}
+.f{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:2px 9px;margin:2px 4px 2px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+.fact{border-left:4px solid var(--a);padding-left:10px;color:var(--mu)}
+details{border-top:1px solid var(--bd)}
+summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:20px;line-height:1}details[open]>summary::after{content:"–"}
+.sim{padding:4px 14px 14px}
+.sim svg{width:100%;height:auto;background:var(--sv);border:1px solid var(--bd);border-radius:12px;color:var(--tx)}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:8px 0;font-size:14px}
+.ctl input[type=range]{grid-column:1/3;width:100%;accent-color:var(--a)}
+.ctl select{grid-column:1/3;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px}
+.out{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);font-weight:600;font-size:15px}
+.out div{margin:2px 0}
+ul{list-style:none;margin:0;padding:0 8px 8px}
+li a{display:block;padding:9px 8px;border-top:1px solid var(--bd);color:var(--tx);text-decoration:none;word-break:break-word}
+li a:hover{background:var(--bg)}li small{color:var(--mu);margin-left:6px}
+.none{padding:0 14px 12px;color:var(--mu);font-size:14px}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:14px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><path d="M68 10L34 66h22l-6 44 36-60H62z" fill="#ffd166"/></svg>
+<div><h1>Fizika — 8-sinf</h1><p>Elektr hodisalari: mavzular, simulyatsiyalar, nazorat va BSB / CHSB</p></div>
+</div></div>
+<div class="wrap">
+<input id="q" type="search" placeholder="Mavzu yoki faylni qidirish…" aria-label="Qidirish">
+
+<div class="grid" id="grid"></div>
+<footer id="foot"></footer>
+</div>
+<script>
+var OWNER="", REPO="";   /* GitHub Pages’da egasi va repo nomi o‘zi aniqlanadi */
+var K=function(x,d){return (+x).toFixed(d===undefined?2:d).replace(".",",");};
+var ARROW='<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#f59e0b"/></marker></defs>';
+var MAT=[["Mis",0.017],["Alyuminiy",0.028],["Volfram",0.055],["Temir",0.10],["Nikelin",0.40],["Nixrom",1.10]];
+
+/* c: boshqaruvlar [id, nom, min, max, boshlang‘ich, qadam]  yoki  [id, nom, "sel", variantlar, indeks]
+   f: hisoblash → [SVG, [natija qatorlari]] */
+var T=[
+{k:"zaryad|kulon",n:"Elektr zaryadi. Kulon qonuni",a:"#dc2626",b:"#2563eb",
+ i:'<circle cx="18" cy="32" r="13" fill="#fff"/><path d="M12 32h12M18 26v12" stroke="#dc2626" stroke-width="3"/><circle cx="46" cy="32" r="13" fill="#fff"/><path d="M40 32h12" stroke="#2563eb" stroke-width="3"/>',
+ d:"Zaryadlar ikki xil: musbat va manfiy. Bir xil ishorali zaryadlar itarishadi, har xil ishoralilari tortishadi. Zaryad saqlanish qonuni: yopiq tizimda zaryadlar algebraik yig‘indisi o‘zgarmaydi.",
+ f:["F = k·|q₁·q₂| / r²","k ≈ 9·10⁹ N·m²/C²","e = 1,6·10⁻¹⁹ C"],
+ x:"Shisha ipakka ishqalanganda musbat, ebonit mo‘ynaga ishqalanganda manfiy zaryadlanadi. Zaryad birligi — kulon (C).",
+ c:[["a","1-zaryad q₁ (µC)",-5,5,3,.5],["b","2-zaryad q₂ (µC)",-5,5,-3,.5],["r","Masofa r (sm)",3,30,12,1]],
+ g:function(v){var F=9e9*Math.abs(v.a*v.b)*1e-12/Math.pow(v.r/100,2),x1=30,x2=30+v.r*8,same=v.a*v.b>0,
+  col=function(q){return q>0?"#ef4444":q<0?"#3b82f6":"#94a3b8"},L=Math.min(60,10+16*Math.log10(1+F)),s=ARROW;
+  s+='<circle cx="'+x1+'" cy="55" r="13" fill="'+col(v.a)+'"/><circle cx="'+x2+'" cy="55" r="13" fill="'+col(v.b)+'"/>';
+  s+='<text x="'+x1+'" y="60" text-anchor="middle" fill="#fff" font-size="16">'+(v.a>0?"+":v.a<0?"−":"0")+'</text><text x="'+x2+'" y="60" text-anchor="middle" fill="#fff" font-size="16">'+(v.b>0?"+":v.b<0?"−":"0")+'</text>';
+  if(F>0){var m=same?L:Math.max(6,Math.min(L,(x2-x1)/2-18)),l="stroke=\"#f59e0b\" stroke-width=\"3\" marker-end=\"url(#ah)\"";
+   if(same){s+='<line x1="'+(x1-16)+'" y1="55" x2="'+(x1-16-m)+'" y2="55" '+l+'/><line x1="'+(x2+16)+'" y1="55" x2="'+(x2+16+m)+'" y2="55" '+l+'/>';}
+   else{s+='<line x1="'+(x1+16)+'" y1="55" x2="'+(x1+16+m)+'" y2="55" '+l+'/><line x1="'+(x2-16)+'" y1="55" x2="'+(x2-16-m)+'" y2="55" '+l+'/>';}}
+  s+='<line x1="'+x1+'" y1="95" x2="'+x2+'" y2="95" stroke="currentColor" stroke-width="1.5"/><text x="'+((x1+x2)/2)+'" y="90" text-anchor="middle" fill="currentColor" font-size="12">r = '+v.r+' sm</text>';
+  return [s,["F = "+K(F,F<0.01?5:3)+" N",F==0?"Zaryad yo‘q — kuch ta’sir qilmaydi":same?"Bir xil ishora — itarishadi":"Har xil ishora — tortishadi"]];}},
+
+{k:"toki|tok_|tok-|om-|om_|ampermetr",n:"Elektr toki. Om qonuni",a:"#d97706",b:"#facc15",
+ i:'<path d="M8 32h12l5-14 8 28 6-14h17" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>',
+ d:"Elektr toki — zaryadlangan zarralarning tartibli harakati. Metallarda uni erkin elektronlar hosil qiladi. Ampermetr zanjirga ketma-ket, voltmetr esa parallel ulanadi.",
+ f:["I = q / t","I = U / R","1 A = 1 C/s"],
+ x:"Tok yo‘nalishi sifatida musbat zaryadlarning harakat yo‘nalishi qabul qilingan. Om qonunini nemis fizigi Georg Om 1820-yillarda aniqlagan.",
+ c:[["u","Kuchlanish U (V)",0,12,6,.5],["r","Qarshilik R (Ω)",1,50,10,1]],
+ g:function(v){var I=v.u/v.r,P="M40 30H260V90H40Z",s='<path d="'+P+'" fill="none" stroke="currentColor" stroke-width="2"/>';
+  s+='<rect x="130" y="22" width="40" height="16" rx="3" fill="var(--sv)" stroke="currentColor" stroke-width="2"/><circle cx="150" cy="30" r="9" fill="#ffd166" fill-opacity="'+Math.min(1,I/1.5)+'" stroke="#d97706"/>';
+
+s+='<path d="M34 50h12M38 58h4M34 66h12" stroke="currentColor" stroke-width="3"/><text x="150" y="112" text-anchor="middle" fill="currentColor" font-size="12">U = '+K(v.u,1)+' V,  R = '+v.r+' Ω</text>';
+  if(I>0){var D=Math.max(.7,6/(1+I*3));for(var k=0;k<10;k++)s+='<circle r="3.5" fill="#f59e0b"><animateMotion dur="'+D+'s" begin="-'+(D*k/10)+'s" repeatCount="indefinite" path="'+P+'"/></circle>';}
+  return [s,["I = U / R = "+(I<1?K(I*1000,0)+" mA":K(I,2)+" A"),I==0?"Kuchlanish yo‘q — tok yo‘q":"Kuchlanish oshsa, tok ortadi"]];}},
+
+{k:"qarshilik|qarshil",n:"O‘tkazgich qarshiligi",a:"#0f766e",b:"#84cc16",
+ i:'<path d="M4 32h10l4-12 8 24 8-24 8 24 4-12h14" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>',
+ d:"Qarshilik o‘tkazgich uzunligiga to‘g‘ri, kesim yuziga teskari proporsional va modda turiga bog‘liq. Birligi — om (Ω): 1 Ω = 1 V/A.",
+ f:["R = ρ·l / S","ρ — solishtirma qarshilik","[ρ] = Ω·mm²/m"],
+ x:"Nixrom va nikelinning qarshiligi katta, shuning uchun isitgich spirallari ulardan yasaladi. Simlar uchun esa mis (ρ ≈ 0,017 Ω·mm²/m) ishlatiladi.",
+ c:[["m","Modda","sel",MAT.map(function(x){return x[0]+" (ρ = "+K(x[1],3)+")";}),0],["l","Uzunlik l (m)",1,100,20,1],["s","Kesim yuzi S (mm²)",.1,4,1,.1]],
+ g:function(v){var p=MAT[v.m][1],R=p*v.l/v.s,len=30+v.l*2.2,th=4+v.s*6,s='<rect x="20" y="'+(55-th/2)+'" width="'+len+'" height="'+th+'" rx="2" fill="#f59e0b" stroke="#b45309"/>';
+  s+='<line x1="20" y1="100" x2="'+(20+len)+'" y2="100" stroke="currentColor"/><text x="'+(20+len/2)+'" y="95" text-anchor="middle" fill="currentColor" font-size="12">l = '+v.l+' m</text>';
+  return [s,["R = ρ·l / S = "+K(R,R<1?3:2)+" Ω","ρ("+MAT[v.m][0].toLowerCase()+") = "+K(p,3)+" Ω·mm²/m"]];}},
+
+{k:"ketma|parallel|ulan",n:"Ketma-ket va parallel ulash",a:"#7c3aed",b:"#ec4899",
+ i:'<rect x="4" y="24" width="18" height="16" fill="#fff"/><rect x="40" y="24" width="18" height="16" fill="#fff"/><path d="M0 32h4M22 32h18M58 32h6" stroke="#fff" stroke-width="3"/>',
+ d:"Ketma-ket ulashda tok hamma joyda bir xil, kuchlanishlar qo‘shiladi. Parallel ulashda kuchlanish bir xil, toklar qo‘shiladi.",
+ f:["R = R₁ + R₂","1/R = 1/R₁ + 1/R₂","U = U₁ + U₂","I = I₁ + I₂"],
+ x:"Uydagi rozetkalar parallel ulanadi, shuning uchun har bir asbobga 220 V tushadi va birini o‘chirsangiz, boshqasi ishlayveradi.",
+ c:[["m","Ulanish turi","sel",["Ketma-ket","Parallel"],0],["u","Kuchlanish U (V)",1,24,12,1],["a","R₁ (Ω)",1,50,10,1],["b","R₂ (Ω)",1,50,20,1]],
+ g:function(v){var ser=v.m==0,R,I,l,s='<g fill="var(--sv)" stroke="currentColor" stroke-width="2">';
+  if(ser){R=v.a+v.b;I=v.u/R;l=["R = R₁ + R₂ = "+K(R,1)+" Ω","I = "+K(I,2)+" A (ikkalasida bir xil)","U₁ = "+K(I*v.a,1)+" V,  U₂ = "+K(I*v.b,1)+" V"];
+   s+='<path d="M20 55H70M130 55H170M230 55H280" fill="none"/><rect x="70" y="43" width="60" height="24"/><rect x="170" y="43" width="60" height="24"/></g><text x="100" y="60" text-anchor="middle" fill="currentColor" font-size="12">R₁</text><text x="200" y="60" text-anchor="middle" fill="currentColor" font-size="12">R₂</text>';}
+  else{R=v.a*v.b/(v.a+v.b);I=v.u/R;l=["R = "+K(R,2)+" Ω (har doim kichik qarshilikdan kam)","I₁ = "+K(v.u/v.a,2)+" A,  I₂ = "+K(v.u/v.b,2)+" A","I = I₁ + I₂ = "+K(I,2)+" A"];
+   s+='<path d="M20 55H80M220 55H280M80 30V80M220 30V80M80 30H110M190 30H220M80 80H110M190 80H220" fill="none"/><rect x="110" y="18" width="80" height="24"/><rect x="110" y="68" width="80" height="24"/></g><text x="150" y="35" text-anchor="middle" fill="currentColor" font-size="12">R₁</text><text x="150" y="85" text-anchor="middle" fill="currentColor" font-size="12">R₂</text>';}
+  return [s,l];}},
+
+{k:"quvvat|joul|lens|tok_ishi|tok-ishi",n:"Tok ishi, quvvat, Joul–Lens qonuni",a:"#ea580c",b:"#ef4444",
+ i:'<path d="M32 6c6 12 14 16 14 30a14 14 0 0 1-28 0c0-8 4-10 6-16 3 3 4 5 5 8 3-6 3-14 3-22z" fill="#fff"/>',
+
+d:"Tok ishi kuchlanish, tok va vaqtga bog‘liq. Tok o‘tkazgichni isitadi: ajralgan issiqlik miqdori tok kuchi kvadratiga, qarshilikka va vaqtga proporsional.",
+ f:["A = U·I·t","P = U·I","Q = I²·R·t","1 kVt·soat = 3,6·10⁶ J"],
+ x:"Joul–Lens qonunini 1840-yillar boshida ingliz fizigi Joul va rus fizigi Lens bir-biridan mustaqil kashf etgan. Suvning solishtirma issiqlik sig‘imi c = 4200 J/(kg·°C).",
+ c:[["u","Kuchlanish U (V)",1,220,220,1],["r","Qarshilik R (Ω)",10,100,40,1],["t","Vaqt t (daqiqa)",1,60,5,1]],
+ g:function(v){var I=v.u/v.r,P=v.u*I,A=P*v.t*60,dT=A/4200,T=Math.min(100,20+dT),h=Math.max(2,(T-20)/80*70),
+  s='<rect x="40" y="15" width="30" height="80" rx="15" fill="none" stroke="currentColor" stroke-width="2"/><rect x="50" y="'+(90-h)+'" width="10" height="'+h+'" fill="#ef4444"/><circle cx="55" cy="90" r="10" fill="#ef4444"/>';
+  s+='<path d="M120 90h130l-8-50h-114z" fill="#60a5fa" fill-opacity=".45" stroke="currentColor" stroke-width="2"/><text x="185" y="70" text-anchor="middle" fill="currentColor" font-size="13">1 kg suv: '+K(T,0)+' °C</text>';
+  return [s,["I = "+K(I,2)+" A,  P = "+K(P,0)+" W","A = Q = "+K(A/1000,1)+" kJ  ("+K(A/3.6e6,3)+" kVt·soat)","1 kg suv ≈ "+K(dT,1)+" °C ga isiydi"+(dT>80?" (100 °C da qaynaydi)":"")]];}}
+];
+
+var N={k:"bsb|chsb|test|nazorat|chorak",n:"Nazorat, BSB va CHSB",a:"#be123c",b:"#fb923c",
+ i:'<rect x="12" y="8" width="40" height="48" rx="4" fill="#fff"/><path d="M20 30l7 7 15-16" fill="none" stroke="#be123c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+ d:"BSB — bo‘limlar bo‘yicha, CHSB — chorak yakuniy summativ baholash. Bu yerda testlar, nazorat va tayyorlov fayllari.",f:[],x:""};
+var O={n:"Boshqa fayllar (to‘liq kurs va boshqalar)",a:"#475569",b:"#94a3b8",i:'<rect x="14" y="10" width="36" height="44" rx="3" fill="#fff"/>',d:"Boshqa bo‘limlarga tushmagan fayllar.",f:[],x:""};
+
+var FALLBACK=["elektr-zaryad.html","elektr-toliq-kurs (4).html","elektr-toliq-kurs (5).html","fizika_8_BSB_1-chorak.html"];
+var files=[];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function stem(n){return n.replace(/\.html?$/i,"");}
+function nice(n){var v="",s=stem(n),m=s.match(/\s*\((\d+)\)\s*$/);if(m){v=m[1];s=s.replace(/\s*\(\d+\)\s*$/,"");}
+  s=s.replace(/[_-]+/g," ").trim();return [s.charAt(0).toUpperCase()+s.slice(1),v];}
+function cardOf(n){var s=stem(n).toLowerCase();
+  for(var i=0;i<5;i++)if(new RegExp(T[i].k).test(s))return i;
+  return new RegExp(N.k).test(s)?5:6;}
+
+function sim(t){
+  var box=el("div","sim"),v={},out=el("div","out"),svg=el("div");
+  t.c.forEach(function(c){
+    var w=el("div","ctl"),lab=el("label","",c[1]),val=el("b");w.appendChild(lab);w.appendChild(val);
+    if(c[2]==="sel"){var sl=el("select");c[3].forEach(function(o,i){var op=el("option","",o);op.value=i;sl.appendChild(op);});sl.value=c[4];v[c[0]]=+c[4];val.textContent="";
+      sl.onchange=function(){v[c[0]]=+sl.value;draw();};w.appendChild(sl);}
+    else{var r=el("input");r.type="range";r.min=c[2];r.max=c[3];r.step=c[5];r.value=c[4];r.setAttribute("aria-label",c[1]);v[c[0]]=+c[4];val.textContent=c[4];
+      r.oninput=function(){v[c[0]]=+r.value;val.textContent=r.value;draw();};w.appendChild(r);}
+    box.appendChild(w);});
+  function draw(){var o=t.g(v);svg.innerHTML='<svg viewBox="0 0 300 120" role="img" aria-label="Simulyatsiya">'+o[0]+'</svg>';out.textContent="";o[1].forEach(function(x){out.appendChild(el("div","",x));});}
+  box.insertBefore(svg,box.firstChild);box.appendChild(out);draw();return box;}
+
+function render(){
+  var q=document.getElementById("q").value.trim().toLowerCase(),g=document.getElementById("grid");g.textContent="";
+  T.concat([N,O]).forEach(function(t,idx){
+    var list=files.filter(function(f){return f.c===idx;}).sort(function(a,b){return a.name.localeCompare(b.name,"uz",{numeric:true});});
+
+var vis=list.filter(function(f){return !q||(f.t+" "+f.name).toLowerCase().indexOf(q)>-1;});
+    if(q&&!vis.length&&(t.n+" "+t.d).toLowerCase().indexOf(q)<0)return;
+    if(idx===6&&!list.length)return;
+    var c=el("div","card");c.style.setProperty("--a",t.a);c.style.setProperty("--b",t.b);
+    var h=el("div","ch");h.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true">'+t.i+'</svg>';
+    var w=el("div");w.appendChild(el("h2","",t.n));w.appendChild(el("small","",list.length+" ta fayl"+(t.g?" · simulyatsiya bor":"")));h.appendChild(w);c.appendChild(h);
+    var inf=el("div","info");inf.appendChild(el("p","",t.d));
+    if(t.f.length){var p=el("p");t.f.forEach(function(x){p.appendChild(el("span","f",x));});inf.appendChild(p);}
+    if(t.x)inf.appendChild(el("p","fact",t.x));c.appendChild(inf);
+    if(t.g){var d1=el("details");d1.appendChild(el("summary","","▶ Simulyatsiya"));var done=0;
+      d1.addEventListener("toggle",function(){if(d1.open&&!done){done=1;d1.appendChild(sim(t));}});c.appendChild(d1);}
+    var d=el("details");d.open=!!q&&vis.length>0;d.appendChild(el("summary","","Darslar ro‘yxati"));
+    if(!vis.length)d.appendChild(el("p","none","Hozircha fayl yo‘q."));
+    else{var ul=el("ul");vis.forEach(function(f){var li=el("li"),a=el("a");a.href=encodeURIComponent(f.name);a.textContent=f.t;if(f.v)a.appendChild(el("small","","nusxa "+f.v));li.appendChild(a);ul.appendChild(li);});d.appendChild(ul);}
+    c.appendChild(d);g.appendChild(c);});
+}
+function setup(names,note){
+  files=names.filter(function(n){return /\.html?$/i.test(n)&&!/^index/i.test(n);}).map(function(n){var t=nice(n);return {name:n,t:t[0],v:t[1],c:cardOf(n)};});
+  document.getElementById("foot").textContent=note;render();}
+document.getElementById("q").addEventListener("input",render);
+(function(){var h=location.hostname,p=location.pathname.split("/").filter(Boolean),pg=h.slice(-10)===".github.io";
+  var o=pg?h.split(".")[0]:OWNER,r=(pg&&p.length)?p[0]:REPO;
+  fetch("https://api.github.com/repos/"+o+"/"+r+"/contents").then(function(x){if(!x.ok)throw 0;return x.json();})
+  .then(function(it){setup(it.filter(function(i){return i.type==="file";}).map(function(i){return i.name;}),"Ro‘yxat repozitoriydan avtomatik olindi.");})
+  .catch(function(){setup(FALLBACK,"Zaxira ro‘yxat ko‘rsatilmoqda (GitHub API ishlamadi).");});})();
+</script>
+</body>
+  </html>
