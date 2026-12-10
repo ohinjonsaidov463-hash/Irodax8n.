@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaryadlarning o'zaro ta'siri. Kulon qonuni</title>
+<style>
+:root{--bg:#f2f6fb;--card:#fff;--tx:#14213d;--mut:#5b6b85;--bd:#d9e2ef;--pos:#e5484d;--neg:#2f6bff;--frc:#16a34a;--res:#a855f7;--acc:#0ea5a4;--cv:#f8fbff;--fact:#fff4c7}
+:root[data-theme=dark]{--bg:#0d1420;--card:#16202f;--tx:#e8eef8;--mut:#95a5bf;--bd:#28364c;--pos:#ff6b70;--neg:#6f97ff;--frc:#34d399;--res:#c084fc;--acc:#2dd4bf;--cv:#0f1826;--fact:#3a3110}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(100deg,var(--pos),var(--neg));color:#fff}
+header h1{font-size:1.15rem;margin:0;flex:1;line-height:1.25}
+#theme{border:0;border-radius:99px;padding:8px 12px;font-size:1rem;cursor:pointer;background:rgba(255,255,255,.25);color:#fff}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--bg);border-bottom:1px solid var(--bd)}
+nav button{flex:1 0 auto;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:9px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#04211f}
+main{max-width:860px;margin:0 auto;padding:12px}
+.panel{display:none}.panel.on{display:block}
+h2{margin:8px 0 12px;font-size:1.3rem}
+h3{margin:0 0 8px;font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:14px}
+.sum{border-left:6px solid var(--acc)}
+.fact{background:var(--fact);border-color:transparent}
+canvas{width:100%;display:block;border-radius:12px;background:var(--cv);border:1px solid var(--bd);touch-action:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.btn,.opt{border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 12px;font-size:.95rem;cursor:pointer}
+.btn.on{border-color:var(--acc);background:var(--acc);color:#04211f;font-weight:700}
+.btn.p{color:var(--pos)}.btn.n{color:var(--neg)}
+.btn.p.on{background:var(--pos);border-color:var(--pos);color:#fff}
+.btn.n.on{background:var(--neg);border-color:var(--neg);color:#fff}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:6px 0}
+.sl input{width:100%;accent-color:var(--acc);height:28px}
+.big{font-size:1.15rem;font-weight:800;text-align:center;margin:6px 0;min-height:1.6em}
+.calc{background:var(--cv);border:1px dashed var(--bd);border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,monospace;font-size:.88rem;line-height:1.8;overflow-x:auto}
+.q{margin:10px 0}.q p{margin:0 0 6px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;margin:5px 0}
+.opt.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.opt.bad{background:#dc2626;border-color:#dc2626;color:#fff}
+.fb{font-size:.9rem;color:var(--mut);min-height:1.2em}
+.pos{color:var(--pos);font-weight:700}.neg{color:var(--neg);font-weight:700}.frc{color:var(--frc);font-weight:700}
+.legend{font-size:.85rem;color:var(--mut)}
+#res{text-align:center;font-size:1.2rem;font-weight:800;margin-top:10px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>Zaryadlarning o'zaro ta'siri. Kulon qonuni</h1><button id="theme" aria-label="Rejimni almashtirish">🌓</button></header>
+<nav id="tabs">
+<button data-t="1" class="on">1. O'zaro ta'sir</button>
+<button data-t="2">2. Kulon qonuni</button>
+<button data-t="3">3. Vektor va superpozitsiya</button>
+<button data-t="4">Yakuniy test</button>
+</nav>
+<main>
+
+<!-- ============ 1-BO'LIM ============ -->
+<section id="t1" class="panel on">
+<h2>Zaryadlarning o'zaro ta'sir xarakteri</h2>
+<div class="card"><h3>Nazariya</h3>
+<p>Zaryadlar ikki xil: <span class="pos">musbat (+)</span> va <span class="neg">manfiy (−)</span>. <b>Bir xil ishorali</b> zaryadlar <b>itarishadi</b>, <b>har xil ishoralilari</b> esa <b>tortishadi</b>.</p>
+<p>Zaryadlangan jismlarning bir-biriga ta'sir kuchi <b>elektrostatik kuch</b> (Kulon kuchi) deyiladi.</p>
+<p><b>Nyutonning III qonuni:</b> 1-zaryad 2-zaryadga qanday kuch bilan ta'sir qilsa, 2-zaryad ham 1-zaryadga shunday kuch bilan ta'sir qiladi: kattaligi teng, yo'nalishi qarama-qarshi. F₁₂ = −F₂₁.</p></div>
+<div class="card"><h3>Animatsiya</h3><canvas id="a1"></canvas><div class="legend">Yashil o'q — kuch. Zaryadlar yaqinlashganda kuch kattalashadi.</div></div>
+<div class="card"><h3>Simulyatsiya</h3>
+<div class="row">1-zaryad: <button class="btn p on" data-w="a" data-s="1">+</button><button class="btn n" data-w="a" data-s="-1">−</button>
+2-zaryad: <button class="btn p" data-w="b" data-s="1">+</button><button class="btn n on" data-w="b" data-s="-1">−</button>
+<button class="btn" id="rs1">Qayta boshlash</button></div>
+<canvas id="s1"></canvas>
+<div class="big" id="st1"></div>
+<div class="legend">Zaryadni barmoq yoki sichqoncha bilan sudrab, qo'yib yuboring (q = 2 µC, massa 0,5 kg, devorlardan qaytadi).</div></div>
+<div class="card"><h3>Masala</h3>
+<p>1-zaryad 2-zaryadga 0,2 N kuch bilan ta'sir qilmoqda. 2-zaryad 1-zaryadga qanday kuch bilan ta'sir qiladi?</p>
+<div class="calc">Yechim: Nyutonning III qonuniga ko'ra<br>F₂₁ = F₁₂ = 0,2 N<br>Yo'nalishi qarama-qarshi.</div></div>
+<div class="card sum"><h3>Xulosa</h3><p>Bir xil ishorali zaryadlar itarishadi, har xil ishoralilari tortishadi. Ikki zaryadning o'zaro kuchlari kattalik jihatdan teng, yo'nalish jihatdan qarama-qarshi.</p></div>
+<div class="card fact"><h3>Bilib oling</h3><p>Quruq sochni taroq bilan tarasangiz, taroq mayda qog'oz parchalarini tortadi. «Elektr» so'zi yunoncha «elektron» (qahrabo) so'zidan kelib chiqqan: qadimda qahrabo junga ishqalab elektrlangan.</p></div>
+<div class="card"><h3>Test</h3><div class="quiz" data-set="s1"></div></div>
+</section>
+
+<!-- ============ 2-BO'LIM ============ -->
+<section id="t2" class="panel">
+<h2>Kulon qonuni</h2>
+<div class="card"><h3>Nazariya</h3>
+<p>Ikki nuqtaviy zaryad orasidagi kuch:</p>
+<p class="big">F = k · |q₁ · q₂| / r²</p>
+<p>k = 9·10⁹ N·m²/C² — proporsionallik koeffitsiyenti. Zaryad birligi — <b>kulon (C)</b>. 1 µC (mikrokulon) = 10⁻⁶ C.</p>
+<p>Kuch zaryadlar ko'paytmasiga <b>to'g'ri proporsional</b>, masofa kvadratiga <b>teskari proporsional</b>.</p></div>
+<div class="card"><h3>Animatsiya</h3><canvas id="a2"></canvas><div class="legend">Masofa 2 marta ortsa kuch 4 marta, 3 marta ortsa 9 marta kamayadi.</div></div>
+<div class="card"><h3>Simulyatsiya</h3>
+<canvas id="m2"></canvas>
+<div class="sl"><span>q₁</span><input type="range" id="q1" min="-10" max="10" step="0.5" value="2"><b id="v1"></b></div>
+<div class="sl"><span>q₂</span><input type="range" id="q2" min="-10" max="10" step="0.5" value="3"><b id="v2"></b></div>
+<div class="sl"><span>r</span><input type="range" id="r" min="5" max="50" step="1" value="30"><b id="v3"></b></div>
+<div class="big" id="st2"></div>
+<div class="calc" id="steps"></div>
+<h3 style="margin-top:12px">F(r) grafigi</h3><canvas id="g2"></canvas></div>
+<div class="card"><h3>Masala</h3>
+<p>q₁ = 2 µC va q₂ = 3 µC zaryadlar r = 30 sm masofada turibdi. Ular orasidagi kuchni toping.</p>
+<div class="calc">Berilgan: q₁ = 2·10⁻⁶ C, q₂ = 3·10⁻⁶ C, r = 0,3 m<br>F = k·q₁·q₂ / r²<br>F = 9·10⁹ · 6·10⁻¹² / 0,09 = 0,054 / 0,09 = <b>0,6 N</b></div></div>
+<div class="card sum"><h3>Xulosa</h3><p>F = k·|q₁q₂|/r². Zaryad 2 marta ortsa kuch 2 marta ortadi; masofa 2 marta ortsa kuch 4 marta kamayadi.</p></div>
+<div class="card fact"><h3>Bilib oling</h3><p>1 C — juda katta zaryad. Ikki 1 C zaryad 1 m masofada 9·10⁹ N kuch bilan ta'sirlashadi. Bu taxminan 900 ming tonna og'irlikka teng!</p></div>
+<div class="card"><h3>Test</h3><div class="quiz" data-set="s2"></div></div>
+</section>
+
+<!-- ============ 3-BO'LIM ============ -->
+<section id="t3" class="panel">
+<h2>Vektor xossasi va superpozitsiya</h2>
+<div class="card"><h3>Nazariya</h3>
+<p>Kulon kuchi <b>vektor kattalik</b>: moduli va yo'nalishi bor. Kuch zaryadlarni tutashtiruvchi chiziq bo'ylab yo'nalgan (itarishda — uzoqlashtiradi, tortishda — yaqinlashtiradi).</p>
+<p><b>Superpozitsiya prinsipi:</b> zaryadga bir necha zaryad ta'sir qilsa, natijaviy kuch alohida kuchlarning vektor yig'indisiga teng:</p>
+<p class="big">F = F₁ + F₂ + ...</p></div>
+<div class="card"><h3>Animatsiya: parallelogramm qoidasi</h3><canvas id="a3"></canvas></div>
+<div class="card"><h3>Simulyatsiya</h3>
+<div class="row"><button class="btn" data-sel="0">q₀ (sinov)</button><button class="btn" data-sel="1">q₁</button><button class="btn" data-sel="2">q₂</button>
+<button class="btn p" data-sg="1">+</button><button class="btn n" data-sg="-1">−</button></div>
+<div class="sl"><span>|q|</span><input type="range" id="q3" min="1" max="10" step="0.5" value="4"><b id="v4"></b></div>
+<canvas id="s3"></canvas>
+<div class="calc" id="side3"></div>
+<div class="legend">Zaryadni sudrang. Yashil — alohida kuchlar, binafsha — natijaviy kuch. Vektorlar masshtabi avtomatik.</div></div>
+<div class="card"><h3>Masala</h3>
+<p>Sinov zaryadiga o'zaro perpendikulyar F₁ = 0,3 N va F₂ = 0,4 N kuchlar ta'sir qiladi. Natijaviy kuchni toping.</p>
+<div class="calc">F = √(F₁² + F₂²) = √(0,09 + 0,16) = √0,25 = <b>0,5 N</b><br>tg α = F₂/F₁ = 1,33 → α ≈ 53°</div></div>
+<div class="card sum"><h3>Xulosa</h3><p>Kulon kuchi vektor. Bir necha zaryad ta'sirida natijaviy kuch vektorlar yig'indisiga teng. Kuchlar bir chiziqda bo'lsa qo'shiladi yoki ayriladi, boshqa holda parallelogramm qoidasi qo'llanadi.</p></div>
+<div class="card fact"><h3>Bilib oling</h3><p>Kulon qonuni Nyutonning butun olam tortishish qonuniga o'xshash: ikkalasida kuch 1/r² ga proporsional. Farqi: tortishish faqat tortadi, elektr kuchi esa ham tortadi, ham itaradi.</p></div>
+<div class="card"><h3>Test</h3><div class="quiz" data-set="s3"></div></div>
+</section>
+
+<!-- ============ YAKUNIY TEST ============ -->
+<section id="t4" class="panel">
+<h2>Yakuniy test (8 savol)</h2>
+<div class="card"><div class="quiz" data-set="fin"></div><div id="res"></div></div>
+</section>
+</main>
+
+<script>
+// ===== Umumiy yordamchilar =====
+const $=s=>document.querySelector(s), K=9e9; // Kulon doimiysi
+const C={}; // ranglar (CSS o'zgaruvchilardan olinadi)
+function readColors(){const s=getComputedStyle(document.documentElement);
+  ['pos','neg','frc','res','tx','mut','bd'].forEach(n=>C[n]=s.getPropertyValue('--'+n).trim());}
+// Sonlarni formatlash: 0,600 yoki 1,25·10⁻⁴
+const sup=s=>s.replace(/[-0-9]/g,c=>'⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]);
+function sci(x){if(!x)return'0';const[m,e]=x.toExponential(2).split('e');return m.replace('.',',')+'·10'+sup(String(+e))}
+function fmt(F){return F===0?'0':(F>=0.01&&F<1000)?F.toFixed(3).replace('.',','):sci(F)}
+const ang=(fx,fy)=>((Math.atan2(-fy,fx)*180/Math.PI)+360)%360; // burchak (y yuqoriga)
+
+// Canvas: DPR bilan aniq chizish, o'lchamni moslash
+const O={};
+function mk(id,ratio,min=220){const c=document.getElementById(id);O[id]={c,x:c.getContext('2d'),r:ratio,m:min,w:0,h:0};return O[id]}
+function fit(o){const w=o.c.clientWidth;if(!w)return;const h=Math.max(o.m,w*o.r),d=devicePixelRatio||1;
+  o.w=w;o.h=h;o.c.width=w*d;o.c.height=h*d;o.c.style.height=h+'px';o.x.setTransform(d,0,0,d,0,0)}
+const clr=o=>o.x.clearRect(0,0,o.w,o.h);
+
+// Zaryad, o'q va matn chizish
+function circ(x,X,Y,s,r=17){x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=s>0?C.pos:s<0?C.neg:'#888';x.fill();
+  x.fillStyle='#fff';x.font='bold 20px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(s>0?'+':s<0?'−':'0',X,Y+1)}
+function arr(x,x1,y1,x2,y2,col,w=3){const a=Math.atan2(y2-y1,x2-x1),h=10;x.strokeStyle=x.fillStyle=col;x.lineWidth=w;
+  x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.beginPath();x.moveTo(x2,y2);
+  x.lineTo(x2-h*Math.cos(a-.4),y2-h*Math.sin(a-.4));x.lineTo(x2-h*Math.cos(a+.4),y2-h*Math.sin(a+.4));x.closePath();x.fill()}
+function txt(x,s,X,Y,col=C.tx,f='600 15px system-ui',al='center'){x.fillStyle=col;x.font=f;x.textAlign=al;x.textBaseline='middle';x.fillText(s,X,Y)}
+function line(x,x1,y1,x2,y2,col,dash){x.strokeStyle=col;x.lineWidth=1.5;x.setLineDash(dash||[]);x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.setLineDash([])}
+
+// Zaryadlarni sudrash (pointer events: sichqoncha va barmoq). Koordinatalar metrda, kenglik = 0,6 m
+function bindDrag(o,items,st,onGrab){const c=o.c,M=.6;
+  const pos=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)/o.w*M,(e.clientY-b.top)/o.w*M]};
+  c.addEventListener('pointerdown',e=>{const[p,q]=pos(e);let best=null,bd=30/o.w*M;
+    items().forEach(i=>{const d=Math.hypot(i.x-p,i.y-q);if(d<bd){bd=d;best=i}});
+    if(best){st.drag=best;c.setPointerCapture(e.pointerId);best.vx=best.vy=0;onGrab&&onGrab(best);e.preventDefault()}});
+  c.addEventListener('pointermove',e=>{if(!st.drag)return;const[p,q]=pos(e);
+    st.drag.x=Math.min(M-.02,Math.max(.02,p));st.drag.y=Math.min(o.h/o.w*M-.02,Math.max(.02,q))});
+  const up=()=>{st.drag=null};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up)}
+
+// ===== 1-BO'LIM: animatsiya =====
+mk('a1',.4,170);
+function draw_a1(t){const o=O.a1,x=o.x;clr(o);const cx=o.w/2,cy=o.h/2-8,att=(t%8)<4;
+  const hh=o.w*(.14+.08*Math.sin(t*Math.PI)),u=(hh-o.w*.06)/(o.w*.16),L=22+40*(1-Math.max(0,Math.min(1,u)));
+  const s2=att?-1:1,d=att?1:-1; // d=1: ichkariga
+  circ(x,cx-hh,cy,1);circ(x,cx+hh,cy,s2);
+  arr(x,cx-hh+d*22,cy-32,cx-hh+d*(22+L),cy-32,C.frc);arr(x,cx+hh-d*22,cy-32,cx+hh-d*(22+L),cy-32,C.frc);
+  txt(x,att?'Tortishadi (har xil ishora)':'Itarishadi (bir xil ishora)',cx,o.h-22,att?C.neg:C.pos,'700 17px system-ui')}
+
+// ===== 1-BO'LIM: simulyatsiya =====
+mk('s1',.55,220);
+const S1={a:{x:.2,y:.16,vx:0,vy:0,s:1},b:{x:.4,y:.16,vx:0,vy:0,s:-1},drag:null};
+bindDrag(O.s1,()=>[S1.a,S1.b],S1);
+function reset1(){const s=[S1.a.s,S1.b.s];Object.assign(S1.a,{x:.2,y:.16,vx:0,vy:0});Object.assign(S1.b,{x:.4,y:.16,vx:0,vy:0})}
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{S1[b.dataset.w].s=+b.dataset.s;
+  document.querySelectorAll(`[data-w=${b.dataset.w}]`).forEach(z=>z.classList.toggle('on',z===b));reset1()});
+$('#rs1').onclick=reset1;
+function sim1(dt){const o=O.s1,A=S1.a,B=S1.b,W=.6,H=o.h/o.w*W,q=2e-6,m=.5;
+  const dx=B.x-A.x,dy=B.y-A.y,r=Math.hypot(dx,dy)||1e-4,F=K*q*q/Math.pow(Math.max(r,.04),2);
+  S1.F=F;S1.rep=A.s*B.s>0;
+  if(S1.drag)return;
+  const dir=S1.rep?1:-1,ax=dir*F/m*dx/r,ay=dir*F/m*dy/r; // a = F/m
+  B.vx+=ax*dt;B.vy+=ay*dt;A.vx-=ax*dt;A.vy-=ay*dt;
+  [A,B].forEach(c=>{c.vx*=.997;c.vy*=.997;c.x+=c.vx*dt;c.y+=c.vy*dt;
+    if(c.x<.02||c.x>W-.02){c.x=Math.min(W-.02,Math.max(.02,c.x));c.vx*=-.6}
+    if(c.y<.02||c.y>H-.02){c.y=Math.min(H-.02,Math.max(.02,c.y));c.vy*=-.6}});
+  if(!S1.rep&&r<.045){A.vx=A.vy=B.vx=B.vy=0}} // tortishib, tegib to'xtaydi
+function draw_s1(){const o=O.s1,x=o.x,A=S1.a,B=S1.b;clr(o);
+  const P=c=>[c.x/.6*o.w,c.y/.6*o.w],[ax,ay]=P(A),[bx,by]=P(B);
+  const L=Math.min(80,14+S1.F*12),d=Math.hypot(bx-ax,by-ay)||1,ux=(bx-ax)/d,uy=(by-ay)/d,s=S1.rep?-1:1;
+  arr(x,ax,ay,ax+s*ux*L,ay+s*uy*L,C.frc);arr(x,bx,by,bx-s*ux*L,by-s*uy*L,C.frc);
+  circ(x,ax,ay,A.s);circ(x,bx,by,B.s);
+  txt(x,'F₁₂ = F₂₁ = '+fmt(S1.F)+' N',o.w/2,18,C.mut,'600 14px system-ui');
+  const t=S1.rep?'ITARISHADI':'TORTISHADI';$('#st1').textContent=t;$('#st1').style.color=S1.rep?C.pos:C.neg}
+
+// ===== 2-BO'LIM: animatsiya =====
+mk('a2',.4,190);const A2={n:1};
+function draw_a2(t,dt){const o=O.a2,x=o.x;clr(o);const ph=Math.floor(t/3)%3+1;A2.n+=(ph-A2.n)*Math.min(1,dt*3);
+  const n=A2.n,x0=o.w*.12,u=o.w*.22,y=o.h*.3,F=1/(n*n),X2=x0+n*u;
+  circ(x,x0,y,1);circ(x,X2,y,-1);
+  const L=12+50*F;arr(x,x0+20,y-30,x0+20+L,y-30,C.frc);arr(x,X2-20,y-30,X2-20-L,y-30,C.frc);
+  line(x,x0,y+30,X2,y+30,C.mut);txt(x,'r = '+n.toFixed(1).replace('.',',')+' r₀',(x0+X2)/2,y+46,C.mut);
+  x.fillStyle=C.frc;x.fillRect(o.w*.12,o.h*.68,o.w*.7*F,18);
+  txt(x,'F = F₀ / '+(n*n).toFixed(1).replace('.',','),o.w*.12,o.h*.68+40,C.tx,'700 16px system-ui','left')}
+
+// ===== 2-BO'LIM: simulyatsiya =====
+mk('m2',.3,130);mk('g2',.6,240);
+function vals2(){return{q1:+$('#q1').value,q2:+$('#q2').value,r:+$('#r').value}}
+function upd2(){const{q1,q2,r}=vals2(),rm=r/100,P=Math.abs(q1*q2)*1e-12,F=K*P/(rm*rm);
+  $('#v1').textContent=q1+' µC';$('#v2').textContent=q2+' µC';$('#v3').textContent=r+' sm';
+  const rep=q1*q2>0,none=q1*q2===0;
+  $('#st2').innerHTML=none?'F = 0 (zaryad yo\'q)':`F = ${fmt(F)} N — <span class="${rep?'pos':'neg'}">${rep?'itarishadi':'tortishadi'}</span>`;
+  $('#steps').innerHTML=`1) SI ga o'tkazamiz: q₁ = ${q1}·10⁻⁶ C, q₂ = ${q2}·10⁻⁶ C, r = ${rm.toFixed(2).replace('.',',')} m<br>2) F = k·|q₁·q₂| / r²<br>3) |q₁·q₂| = ${sci(P)} C²; r² = ${(rm*rm).toFixed(4).replace('.',',')} m²<br>4) F = 9·10⁹ · ${sci(P)} / ${(rm*rm).toFixed(4).replace('.',',')} = <b>${fmt(F)} N</b>`}
+['q1','q2','r'].forEach(i=>$('#'+i).addEventListener('input',upd2));upd2();
+function draw_m2(){const o=O.m2,x=o.x,{q1,q2,r}=vals2(),F=K*Math.abs(q1*q2)*1e-12/Math.pow(r/100,2),sc=(o.w-120)/50,
+  X1=50,X2=50+r*sc,y=o.h/2,L=F?10+22*Math.log10(1+F*10):0,rep=q1*q2>0;
+  circ(x,X1,y,Math.sign(q1),10+Math.abs(q1)*1.3);circ(x,X2,y,Math.sign(q2),10+Math.abs(q2)*1.3);
+  if(F){const s=rep?-1:1;arr(x,X1,y-30,X1+s*L,y-30,C.frc);arr(x,X2,y-30,X2-s*L,y-30,C.frc)}
+  txt(x,'r = '+r+' sm',(X1+X2)/2,y+28,C.mut,'600 13px system-ui')}
+function draw_g2(){const o=O.g2,x=o.x,{q1,q2,r}=vals2(),P=Math.abs(q1*q2)*1e-12,l=54,b=32,tp=14,rp=14,W=o.w,H=o.h;clr(o);
+  const Fm=Math.max(K*P/.0025,1e-9),X=v=>l+(v-5)/45*(W-l-rp),Y=F=>tp+(1-F/Fm)*(H-tp-b);
+  line(x,l,tp,l,H-b,C.mut);line(x,l,H-b,W-rp,H-b,C.mut);
+  [5,10,20,30,40,50].forEach(v=>txt(x,v,X(v),H-b+14,C.mut,'12px system-ui'));
+  txt(x,'r, sm',W-rp-20,H-8,C.mut,'12px system-ui');txt(x,'F, N',l+10,tp-2,C.mut,'12px system-ui');
+  txt(x,P?sci(Fm):'0',l-4,tp+6,C.mut,'11px system-ui','right');txt(x,'0',l-6,H-b,C.mut,'11px system-ui','right');
+  if(!P){txt(x,'F = 0',W/2,H/2,C.mut);return}
+  x.strokeStyle=C.frc;x.lineWidth=3;x.beginPath();
+  for(let v=5;v<=50;v+=.5){const px=X(v),py=Y(K*P/(v*v/1e4));v===5?x.moveTo(px,py):x.lineTo(px,py)}x.stroke();
+  const F=K*P/(r*r/1e4);line(x,X(r),Y(F),X(r),H-b,C.mut,[4,4]);line(x,l,Y(F),X(r),Y(F),C.mut,[4,4]);
+  x.beginPath();x.arc(X(r),Y(F),7,0,7);x.fillStyle=C.res;x.fill();
+  txt(x,fmt(F)+' N',Math.min(W-50,X(r)+10),Math.max(tp+10,Y(F)-14),C.tx,'600 12px system-ui')}
+
+// ===== 3-BO'LIM: animatsiya (parallelogramm) =====
+mk('a3',.5,220);
+function draw_a3(t){const o=O.a3,x=o.x;clr(o);const st=Math.floor(t/1.8)%5,X=o.w*.2,Y=o.h*.82,
+  f1=[o.w*.42,-o.h*.12],f2=[o.w*.12,-o.h*.5];
+  const cap=['1-qadam: F₁ vektorini chizamiz','2-qadam: bir nuqtadan F₂ ni chizamiz','3-qadam: parallelogrammni to\'ldiramiz','4-qadam: diagonal — natijaviy kuch F','F = F₁ + F₂'][st];
+  circ(x,X,Y,1,12);
+  arr(x,X,Y,X+f1[0],Y+f1[1],C.frc);txt(x,'F₁',X+f1[0]/2,Y+f1[1]/2+16,C.frc,'700 16px system-ui');
+  if(st>=1){arr(x,X,Y,X+f2[0],Y+f2[1],C.frc);txt(x,'F₂',X+f2[0]-16,Y+f2[1]/2,C.frc,'700 16px system-ui')}
+  if(st>=2){line(x,X+f1[0],Y+f1[1],X+f1[0]+f2[0],Y+f1[1]+f2[1],C.mut,[6,5]);line(x,X+f2[0],Y+f2[1],X+f1[0]+f2[0],Y+f1[1]+f2[1],C.mut,[6,5])}
+  if(st>=3){arr(x,X,Y,X+f1[0]+f2[0],Y+f1[1]+f2[1],C.res,4);txt(x,'F',X+(f1[0]+f2[0])/2+14,Y+(f1[1]+f2[1])/2-8,C.res,'700 17px system-ui')}
+  txt(x,cap,o.w/2,18,C.tx,'700 15px system-ui')}
+
+// ===== 3-BO'LIM: simulyatsiya =====
+mk('s3',.62,260);
+const S3={items:[{x:.3,y:.22,s:1,q:1,n:'q₀',vx:0,vy:0},{x:.14,y:.12,s:1,q:4,n:'q₁',vx:0,vy:0},{x:.46,y:.14,s:-1,q:3,n:'q₂',vx:0,vy:0}],sel:0,drag:null};
+function sync3(){document.querySelectorAll('[data-sel]').forEach(b=>b.classList.toggle('on',+b.dataset.sel===S3.sel));
+  const it=S3.items[S3.sel];document.querySelectorAll('[data-sg]').forEach(b=>b.classList.toggle('on',+b.dataset.sg===it.s));
+  $('#q3').value=it.q;$('#v4').textContent=it.q+' µC'}
+bindDrag(O.s3,()=>S3.items,S3,it=>{S3.sel=S3.items.indexOf(it);sync3()});
+document.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{S3.sel=+b.dataset.sel;sync3()});
+document.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{S3.items[S3.sel].s=+b.dataset.sg;sync3()});
+$('#q3').addEventListener('input',e=>{S3.items[S3.sel].q=+e.target.value;sync3()});sync3();
+function draw_s3(){const o=O.s3,x=o.x,I=S3.items,q0=I[0];clr(o);
+  const P=i=>[i.x/.6*o.w,i.y/.6*o.w],F=[];let Fx=0,Fy=0;
+  for(let j=1;j<3;j++){const a=I[j],dx=q0.x-a.x,dy=q0.y-a.y,r=Math.max(Math.hypot(dx,dy),.02),
+    f=K*q0.q*a.q*1e-12/(r*r),sg=q0.s*a.s>0?1:-1; // +1: itarish (a dan q0 tomon)
+    const fx=sg*f*dx/r,fy=sg*f*dy/r;F.push({f,fx,fy});Fx+=fx;Fy+=fy}
+  const R=Math.hypot(Fx,Fy),sc=110/Math.max(F[0].f,F[1].f,R,1e-12),[X,Y]=P(q0);
+  const T=v=>[X+v.fx*sc,Y+v.fy*sc];
+  line(x,T(F[0])[0],T(F[0])[1],X+Fx*sc,Y+Fy*sc,C.mut,[5,5]);line(x,T(F[1])[0],T(F[1])[1],X+Fx*sc,Y+Fy*sc,C.mut,[5,5]);
+  F.forEach((v,i)=>{const[tx,ty]=T(v);arr(x,X,Y,tx,ty,C.frc);txt(x,'F'+(i+1),tx+8,ty-10,C.frc,'700 14px system-ui')});
+  if(R>0)arr(x,X,Y,X+Fx*sc,Y+Fy*sc,C.res,4.5);
+  I.forEach((i,k)=>{const[px,py]=P(i);circ(x,px,py,i.s,10+i.q*1.3);
+    if(k===S3.sel){x.strokeStyle=C.tx;x.lineWidth=2;x.beginPath();x.arc(px,py,16+i.q*1.3,0,7);x.stroke()}
+    txt(x,i.n+' = '+i.q+' µC',px,py+24+i.q*1.3,C.mut,'12px system-ui')});
+  $('#side3').innerHTML=F.map((v,i)=>`F<sub>${i+1}</sub> = ${fmt(v.f)} N, ∠ ${ang(v.fx,v.fy).toFixed(0)}° (${q0.s*I[i+1].s>0?'itarish':'tortish'})`).join('<br>')+
+    `<br><b style="color:${C.res}">F = ${fmt(R)} N, ∠ ${R?ang(Fx,Fy).toFixed(0):'—'}°</b> (burchak +x o'qidan)`}
+
+// ===== Testlar =====
+const Q={
+s1:[{q:"Ikki musbat zaryad qanday ta'sirlashadi?",o:["Tortishadi","Itarishadi","Ta'sirlashmaydi"],a:1},
+{q:"1-zaryad 2-zaryadga 0,5 N kuch bilan ta'sir qilsa, 2-zaryad 1-zaryadga qanday kuch bilan ta'sir qiladi?",o:["0,25 N","0,5 N","1 N"],a:1},
+{q:"Musbat va manfiy zaryad orasidagi kuch qanday?",o:["Yaqinlashtiruvchi (tortish)","Uzoqlashtiruvchi (itarish)","Kuch yo'q"],a:0}],
+s2:[{q:"Masofa 2 marta ortsa, Kulon kuchi qanday o'zgaradi?",o:["2 marta kamayadi","4 marta kamayadi","4 marta ortadi"],a:1},
+{q:"Zaryadlardan biri 3 marta ortsa, kuch...",o:["3 marta ortadi","9 marta ortadi","o'zgarmaydi"],a:0},
+{q:"1 µC necha kulonga teng?",o:["10⁻³ C","10⁻⁶ C","10⁻⁹ C"],a:1}],
+s3:[{q:"Kulon kuchi qanday kattalik?",o:["Skalyar","Vektor","Hech qaysisi"],a:1},
+{q:"Perpendikulyar F₁ = 3 N va F₂ = 4 N kuchlarning teng ta'sir etuvchisi?",o:["7 N","5 N","1 N"],a:1},
+{q:"Superpozitsiya prinsipiga ko'ra natijaviy kuch...",o:["kuchlarning vektor yig'indisi","kuchlarning o'rtachasi","eng katta kuchga teng"],a:0}],
+fin:[{q:"Ikki manfiy zaryad orasida qanday kuch bo'ladi?",o:["Tortish","Itarish","Kuch yo'q"],a:1},
+{q:"Kulon qonunidagi k ning qiymati:",o:["9·10⁹ N·m²/C²","9·10⁻⁹ N·m²/C²","6,67·10⁻¹¹ N·m²/C²"],a:0},
+{q:"Masofa 3 marta ortsa, kuch...",o:["3 marta kamayadi","6 marta kamayadi","9 marta kamayadi"],a:2},
+{q:"q₁ = q₂ = 1 µC, r = 0,3 m bo'lsa, F = ?",o:["0,01 N","0,1 N","1 N"],a:1},
+{q:"Nyutonning III qonuniga ko'ra ikki zaryad kuchlari:",o:["teng va bir tomonga yo'nalgan","kattalik jihatdan teng, qarama-qarshi yo'nalgan","har xil kattalikda"],a:1},
+{q:"Kulon qonuni formulasi qaysi?",o:["F = k·q₁q₂ / r","F = k·|q₁q₂| / r²","F = k·(q₁+q₂) / r²"],a:1},
+{q:"Kulon kuchi qanday yo'nalgan?",o:["Zaryadlarni tutashtiruvchi chiziq bo'ylab","Chiziqqa perpendikulyar","Ixtiyoriy tomonga"],a:0},
+{q:"Bir chiziqda va bir tomonga yo'nalgan F₁ = 6 N va F₂ = 8 N ning yig'indisi:",o:["2 N","14 N","10 N"],a:1}]};
+let fin={n:0,ok:0};
+function quiz(el,arr,final){arr.forEach((it,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${i+1}. ${it.q}</p>`;
+  const bs=[],fb=document.createElement('div');fb.className='fb';
+  it.o.forEach((t,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=()=>{bs.forEach((z,k)=>{z.disabled=true;if(k===it.a)z.classList.add('ok')});
+      const good=j===it.a;if(!good)b.classList.add('bad');
+      fb.textContent=good?"To'g'ri! ✅":"Noto'g'ri. To'g'ri javob: "+it.o[it.a];
+      if(final){fin.n++;if(good)fin.ok++;if(fin.n===arr.length){const g=fin.ok>=7?5:fin.ok>=6?4:fin.ok>=4?3:2;
+        $('#res').textContent=`Natija: ${fin.ok}/${arr.length} — baho: ${g}`+(g>=4?' 🎉':' — mavzuni takrorlang')}}};
+    bs.push(b);d.appendChild(b)});d.appendChild(fb);el.appendChild(d)})}
+document.querySelectorAll('.quiz').forEach(e=>quiz(e,Q[e.dataset.set],e.dataset.set==='fin'));
+
+// ===== Tablar, mavzu, asosiy sikl =====
+let tab=1;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=+b.dataset.t;
+  document.querySelectorAll('#tabs button').forEach(z=>z.classList.toggle('on',z===b));
+  document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i+1===tab));
+  Object.values(O).forEach(fit);scrollTo(0,0)});
+addEventListener('resize',()=>Object.values(O).forEach(fit));
+function setTheme(t){document.documentElement.dataset.theme=t;readColors()}
+setTheme(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+Object.values(O).forEach(fit);
+let last=0;
+function loop(ms){const t=ms/1000,dt=Math.min(.033,t-last);last=t;
+  if(tab===1){draw_a1(t);sim1(dt);draw_s1()}
+  else if(tab===2){draw_a2(t,dt);draw_m2();draw_g2()}
+  else if(tab===3){draw_a3(t);draw_s3()}
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

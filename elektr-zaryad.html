@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elektr zaryad — interaktiv dars</title>
+<style>
+:root{--bg:#f2f5fa;--card:#fff;--tx:#14213d;--mu:#5b6b85;--pl:#e4572e;--mn:#2a7de1;--bd:#d5deee;--ok:#1a8f4d;--no:#d33a3a;--hint:#fff4d6;--hb:#e6b93a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1424;--card:#16203a;--tx:#eaf0ff;--mu:#a3b2d2;--bd:#2b3a5e;--ok:#4cd68a;--no:#ff7b7b;--hint:#3a3117;--hb:#c99a1e}}
+:root[data-theme="dark"]{--bg:#0d1424;--card:#16203a;--tx:#eaf0ff;--mu:#a3b2d2;--bd:#2b3a5e;--ok:#4cd68a;--no:#ff7b7b;--hint:#3a3117;--hb:#c99a1e}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Segoe UI",system-ui,sans-serif;min-height:100%}
+main{max-width:760px;margin:0 auto;padding:12px}
+h1{font-size:1.5rem;margin:8px 0 2px}h2{font-size:1.2rem;margin:0 0 8px}h3{font-size:1rem;margin:14px 0 6px}
+.sub{color:var(--mu);margin:0 0 12px}
+nav{display:flex;gap:6px;margin-bottom:12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+.tab{flex:1;padding:10px 6px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:600 .88rem inherit;font-family:inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+canvas{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px;touch-action:none}
+button.b{padding:8px 12px;border-radius:8px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer;margin:3px 3px 3px 0}
+button.b:focus-visible,.tab:focus-visible,input:focus-visible{outline:3px solid var(--mn);outline-offset:2px}
+.pl{background:var(--pl)!important;color:#fff!important;border-color:var(--pl)!important}.mn{background:var(--mn)!important;color:#fff!important;border-color:var(--mn)!important}
+.know{background:var(--hint);border-left:5px solid var(--hb);border-radius:8px;padding:10px 12px;margin:12px 0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}.row label{min-width:120px}.row input[type=range]{flex:1;min-width:140px}
+.big{font-size:1.15rem;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two div{border:1px solid var(--bd);border-radius:10px;padding:8px;font-size:.92rem}
+.body{border-radius:50%;width:78px;height:78px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.05rem;margin:0 auto 4px}
+.qq{border-top:1px solid var(--bd);padding:8px 0}.qq p{margin:0 0 6px;font-weight:600}
+.qq button{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 0;border:1.5px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.qq button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}.qq button.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,transparent)}
+.r{font-weight:700;min-height:1.4em}.r.ok,.ok{color:var(--ok)}.no{color:var(--no)}
+input[type=text]{padding:8px;border-radius:8px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);width:110px;font:inherit}
+details{margin:6px 0}summary{cursor:pointer;font-weight:600}
+.dots{font-size:1.1rem;letter-spacing:2px;word-break:break-all;min-height:1.6em;color:var(--mn)}
+@media(max-width:420px){.row label{min-width:100%}}
+</style></head><body><main>
+<h1>Elektr zaryad</h1><p class="sub">8-sinf fizikasi · interaktiv simulyatsiya</p>
+<nav role="tablist">
+<button class="tab" data-t="s1" aria-selected="true">1. Zaryad</button>
+<button class="tab" data-t="s2" aria-selected="false">2. Qonunlar</button>
+<button class="tab" data-t="s3" aria-selected="false">3. Kulon</button>
+</nav>
+
+<!-- 1-BO'LIM -->
+<section id="s1">
+<div class="card"><h2>Elektr zaryadi nima?</h2>
+<p>Elektr zaryadi — jismning elektr o'zaro ta'sirga kirishish xossasi. Zaryad ikki xil: <b style="color:var(--pl)">musbat (+)</b> va <b style="color:var(--mn)">manfiy (−)</b>.</p>
+<svg viewBox="0 0 200 130" width="100%" style="max-height:170px" aria-label="Atom tuzilishi">
+<g transform="translate(100 65)"><circle r="22" fill="var(--pl)" opacity=".2"/>
+<circle cx="-6" cy="-5" r="8" fill="#e4572e"/><circle cx="7" cy="-3" r="8" fill="#9aa5b8"/><circle cx="0" cy="8" r="8" fill="#e4572e"/>
+<ellipse rx="70" ry="28" fill="none" stroke="var(--bd)" stroke-width="2"/>
+<g><circle cx="70" cy="0" r="6" fill="#2a7de1"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/></g></g>
+<text x="4" y="122" font-size="10" fill="var(--pl)">● proton (+)</text><text x="70" y="122" font-size="10" fill="#9aa5b8">● neytron (0)</text><text x="140" y="122" font-size="10" fill="var(--mn)">● elektron (−)</text></svg>
+<p>Atom yadrosida proton (+) va neytron (zaryadsiz) bor, atrofida elektronlar (−) aylanadi. Odatda protonlar va elektronlar soni teng, shuning uchun jism neytral.</p></div>
+
+<div class="card"><h2>Elektrlanish animatsiyasi</h2>
+<p>Ebonit tayoqchani jun matoga ishqalang: elektronlar matodan tayoqchaga o'tadi.</p>
+<canvas id="c2" width="340" height="190"></canvas>
+<button class="b pl" id="rubB">Ishqalash</button><span id="rubT" class="big"></span></div>
+
+<div class="card"><h2>Zaryadlarni sudrab ko'ring</h2>
+<canvas id="c1" width="340" height="220"></canvas>
+<button class="b pl" id="addP">+ musbat qo'shish</button><button class="b mn" id="addM">− manfiy qo'shish</button><button class="b" id="resB">Boshiga qaytarish</button>
+<p class="sub">Strelka — zaryadga ta'sir etayotgan kuch. Bir xil ishora: itarish. Har xil ishora: tortishish.</p></div>
+
+<div class="card"><h2>Zaryadning xossalari</h2>
+<div class="two"><div><b>O'tkazgichlar</b><br>Erkin zaryadlar bor: metallar, tuzli suv, inson tanasi.</div><div><b>Dielektriklar</b><br>Erkin zaryadlar deyarli yo'q: shisha, ebonit, rezina, plastmassa.</div></div>
+<div class="know"><b>Bilib oling:</b> zaryad ikki xil bo'ladi; bir xil ishoralilar itarishadi, har xil ishoralilar tortishadi.</div>
+<h3>Test</h3><div id="q1"></div></div>
+</section>
+
+<!-- 2-BO'LIM -->
+<section id="s2" hidden>
+<div class="card"><h2>Zaryadning saqlanish qonuni</h2>
+<p>Berk sistemada zaryadlarning algebraik yig'indisi o'zgarmaydi: Q₁ + Q₂ = const.</p>
+<div class="row"><label>1-jism: <b id="v1"></b> nC</label><input type="range" id="a1" min="-10" max="10" value="6"></div>
+<div class="row"><label>2-jism: <b id="v2"></b> nC</label><input type="range" id="a2" min="-10" max="10" value="-2"></div>
+<div class="two"><div style="text-align:center"><div class="body" id="bd1"></div>1-jism</div><div style="text-align:center"><div class="body" id="bd2"></div>2-jism</div></div>
+<p class="big" id="sum"></p>
+<button class="b pl" id="touch">Jismlarni tekkizish</button><button class="b" id="untouch">Qayta boshlash</button>
+<p id="msg2" class="r"></p></div>
+
+<div class="card"><h2>Diskretlik qonuni: q = n·e</h2>
+<p>e = 1,6·10⁻¹⁹ C — eng kichik zaryad (elektron zaryadining moduli).</p>
+<button class="b mn" data-n="1">+1 elektron</button><button class="b mn" data-n="10">+10</button><button class="b pl" data-n="-1">−1 elektron</button><button class="b pl" data-n="-10">−10</button><button class="b" id="half">Yarim elektron</button>
+<div class="dots" id="dots"></div>
+<p>Ortiqcha elektronlar soni <b>n</b> = <span class="big" id="nn">0</span><br>Zaryad <b>q</b> = −n·e = <span class="big" id="qq">0</span></p>
+<p id="msg3" class="r"></p></div>
+
+<div class="card"><h2>Masalalar (e = 1,6·10⁻¹⁹ C)</h2>
+<p><b>1.</b> Jism 20 ta ortiqcha elektron oldi. Zaryad moduli necha ·10⁻¹⁹ C?</p>
+<input type="text" id="t1" inputmode="decimal"> <button class="b" data-c="t1" data-a="32">Tekshirish</button> <span id="t1r" class="r"></span>
+<p><b>2.</b> Jism zaryadi 4,8·10⁻¹⁸ C. Unda nechta ortiqcha elektron bor?</p>
+<input type="text" id="t2" inputmode="decimal"> <button class="b" data-c="t2" data-a="30">Tekshirish</button> <span id="t2r" class="r"></span>
+<div class="know"><b>Bilib oling:</b> zaryad saqlanadi (yo'qolmaydi, faqat o'tadi) va faqat e ning butun karralisi bo'ladi.</div>
+<h3>Test</h3><div id="q2"></div></div>
+</section>
+
+<!-- 3-BO'LIM -->
+<section id="s3" hidden>
+<div class="card"><h2>Kulon qonuni</h2>
+<p class="big">F = k·|q₁·q₂| / r²</p><p>k = 9·10⁹ N·m²/C². Kuch zaryadlar ko'paytmasiga to'g'ri, masofa kvadratiga teskari proporsional.</p>
+<canvas id="c4" width="340" height="150"></canvas>
+<div class="row"><label>q₁ = <b id="w1"></b> nC</label><input type="range" id="q1" min="-10" max="10" value="5"></div>
+<div class="row"><label>q₂ = <b id="w2"></b> nC</label><input type="range" id="q2" min="-10" max="10" value="5"></div>
+<div class="row"><label>r = <b id="w3"></b> sm</label><input type="range" id="r" min="1" max="20" step="0.1" value="5"></div>
+<p class="big" id="Fout"></p><p class="sub" id="kind"></p>
+<button class="b pl" id="go">Qo'yib yuborish</button><button class="b" id="stop">To'xtatish</button>
+<p class="sub">Strelka uzunligi F ga proporsional (100 µN ≈ 40 px, juda katta kuchlarda chegaralangan).</p></div>
+
+<div class="card"><h2>F ning r ga bog'liqligi</h2>
+<canvas id="c5" width="340" height="200"></canvas><p id="dbl" class="r"></p></div>
+
+<div class="card"><h2>Masalalar</h2>
+<details open><summary>1-masala: q₁ = 2 nC, q₂ = 4 nC, r = 3 sm. F = ?</summary>
+<p>1) SI: q₁ = 2·10⁻⁹ C, q₂ = 4·10⁻⁹ C, r = 0,03 m.<br>2) F = 9·10⁹ · (2·10⁻⁹ · 4·10⁻⁹) / 0,03²<br>3) F = 9·10⁹ · 8·10⁻¹⁸ / 9·10⁻⁴ = 8·10⁻⁵ N.<br><b>Javob: 80 µN</b> (zaryadlar bir xil ishorali — itarishadi).</p></details>
+<details><summary>2-masala: q₁ = 1 µC, q₂ = 2 µC, r = 10 sm. F = ?</summary>
+<p>1) SI: q₁ = 10⁻⁶ C, q₂ = 2·10⁻⁶ C, r = 0,1 m.<br>2) F = 9·10⁹ · 2·10⁻¹² / 0,01<br>3) F = 1,8·10⁻² / 0,01 = 1,8 N.<br><b>Javob: 1,8 N</b></p></details>
+<div class="know"><b>Bilib oling:</b> masofa 2 marta oshsa, kuch 4 marta kamayadi; bir xil ishorali zaryadlar itarishadi, har xillari tortishadi.</div>
+<h3>Test</h3><div id="q3"></div></div>
+</section>
+</main>
+<script>
+// ===== Yordamchi funksiyalar =====
+const $=s=>document.querySelector(s),css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const lerp=(a,b,t)=>a+(b-a)*t, cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const uz=(x,d=2)=>(+x).toFixed(d).replace('.',',');
+// Bo'limlar (tablar)
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==b.dataset.t);});
+// Strelka va zaryad shari
+function arrow(c,x,y,a,L,col){const ex=x+Math.cos(a)*L,ey=y+Math.sin(a)*L;c.strokeStyle=c.fillStyle=col;c.lineWidth=3;
+  c.beginPath();c.moveTo(x,y);c.lineTo(ex,ey);c.stroke();c.beginPath();c.moveTo(ex,ey);
+  c.lineTo(ex-Math.cos(a-.5)*10,ey-Math.sin(a-.5)*10);c.lineTo(ex-Math.cos(a+.5)*10,ey-Math.sin(a+.5)*10);c.fill();}
+function ball(c,x,y,r,s){c.fillStyle=s>0?css('--pl'):s<0?css('--mn'):'#8a94a6';c.beginPath();c.arc(x,y,r,0,7);c.fill();
+  c.fillStyle='#fff';c.font='bold 18px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(s>0?'+':s<0?'−':'0',x,y+1);}
+// Test savollari
+const Q={q1:[["Atomda manfiy zaryadli zarracha qaysi?",["Proton","Elektron","Neytron"],1],["Ikkita musbat zaryad bir-biriga qanday ta'sir qiladi?",["Tortishadi","Itarishadi","Ta'sir qilmaydi"],1],["Qaysi biri o'tkazgich?",["Mis sim","Shisha","Rezina"],0]],
+q2:[["Ikki jism tekkanda ularning umumiy zaryadi...",["ortadi","kamayadi","o'zgarmaydi"],2],["Elektron zaryadining moduli e = ?",["1,6·10⁻¹⁹ C","9·10⁹ C","1,6·10¹⁹ C"],0],["Qaysi zaryad qiymati mumkin?",["2,4·10⁻¹⁹ C","3,2·10⁻¹⁹ C","0,8·10⁻¹⁹ C"],1]],
+q3:[["Masofa 2 marta oshsa, Kulon kuchi...",["2 marta kamayadi","4 marta kamayadi","4 marta ortadi"],1],["Bir xil ishorali zaryadlar orasidagi kuch...",["tortishish","itarish","nolga teng"],1],["Zaryadlardan biri 2 marta ortsa, kuch...",["2 marta ortadi","4 marta ortadi","o'zgarmaydi"],0]]};
+Object.keys(Q).forEach(id=>Q[id].forEach(([q,o,a])=>{const d=document.createElement('div');d.className='qq';d.innerHTML='<p>'+q+'</p>';
+  const r=document.createElement('div');r.className='r';
+  o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;
+    b.onclick=()=>{d.querySelectorAll('button').forEach(x=>x.className='');b.className=i===a?'ok':'no';r.className='r '+(i===a?'ok':'no');r.textContent=i===a?"To'g'ri!":"Noto'g'ri. Qayta urinib ko'ring.";};d.append(b);});
+  d.append(r);$('#'+id).append(d);}));
+
+// ===== 1-bo'lim: zaryadlarni sudrash =====
+const c1=$('#c1'),g1=c1.getContext('2d');let ch,drag=null;
+const reset1=()=>ch=[{x:100,y:110,s:1},{x:240,y:110,s:-1}];reset1();
+const pos=(e,cv)=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+c1.onpointerdown=e=>{const[x,y]=pos(e,c1);drag=[...ch].reverse().find(k=>Math.hypot(k.x-x,k.y-y)<24)||null;if(drag)c1.setPointerCapture(e.pointerId)};
+c1.onpointermove=e=>{if(drag){const[x,y]=pos(e,c1);drag.x=cl(x,16,324);drag.y=cl(y,16,204)}};
+c1.onpointerup=()=>drag=null;
+const add=s=>{ch.push({x:40+Math.random()*260,y:40+Math.random()*140,s});if(ch.length>6)ch.shift()};
+$('#addP').onclick=()=>add(1);$('#addM').onclick=()=>add(-1);$('#resB').onclick=reset1;
+function draw1(){g1.clearRect(0,0,340,220);
+  ch.forEach((a,i)=>{let fx=0,fy=0;ch.forEach((b,j)=>{if(i===j)return;const dx=a.x-b.x,dy=a.y-b.y,d=Math.max(Math.hypot(dx,dy),1),f=a.s*b.s*4e5/d/d;fx+=dx/d*f;fy+=dy/d*f});
+    const L=Math.min(70,Math.hypot(fx,fy));if(L>2)arrow(g1,a.x,a.y,Math.atan2(fy,fx),L+16,css('--tx'));});
+  ch.forEach(a=>ball(g1,a.x,a.y,16,a.s));}
+
+// ===== 1-bo'lim: ishqalash animatsiyasi =====
+const c2=$('#c2'),g2=c2.getContext('2d');let rub={on:false,t:0,e:[]};
+$('#rubB').onclick=()=>rub={on:true,t:0,e:[]};
+function draw2(){g2.clearRect(0,0,340,190);
+  if(rub.on){rub.t++;if(rub.t%12===0&&rub.e.length<10)rub.e.push({sx:100+Math.random()*140,ox:-45+Math.random()*90,p:0});if(rub.t>240)rub.on=false;}
+  const rx=170+(rub.on?Math.sin(rub.t/7)*40:0);
+  g2.fillStyle='#c9a66b';g2.fillRect(80,115,180,55);g2.fillStyle='#8a6d3b';g2.font='13px sans-serif';g2.textAlign='center';g2.fillText('jun mato',170,160);
+  g2.fillStyle='#3b2f2f';g2.fillRect(rx-60,72,120,26);g2.fillStyle='#fff';g2.fillText('ebonit tayoqcha',rx,90);
+  let n=0;rub.e.forEach(e=>{if(e.p<1)e.p=Math.min(1,e.p+.03);else n++;
+    const x=lerp(e.sx,rx+e.ox,e.p),y=lerp(135,66,e.p);g2.fillStyle='#2a7de1';g2.beginPath();g2.arc(x,y,5,0,7);g2.fill();});
+  g2.fillStyle=css('--pl');g2.font='bold 16px sans-serif';for(let i=0;i<n;i++)g2.fillText('+',95+i*16,138);
+  $('#rubT').textContent=rub.e.length?`Tayoqcha: −${n}e · Mato: +${n}e`:'';}
+
+// ===== 2-bo'lim: saqlanish qonuni =====
+let A=6,B=-2,touched=false;
+const clr=v=>v>0?css('--pl'):v<0?css('--mn'):'#8a94a6';
+function r2(){$('#v1').textContent=$('#a1').value;$('#v2').textContent=$('#a2').value;
+  [['#bd1',A],['#bd2',B]].forEach(([s,v])=>{$(s).style.background=clr(v);$(s).textContent=(v>0?'+':'')+uz(v,v%1?1:0)+' nC'});
+  $('#sum').textContent=`Q₁ + Q₂ = ${uz(A,A%1?1:0)} + (${uz(B,B%1?1:0)}) = ${uz(A+B,(A+B)%1?1:0)} nC`;}
+function setAB(){A=+$('#a1').value;B=+$('#a2').value;touched=false;$('#msg2').textContent='';r2();}
+$('#a1').oninput=$('#a2').oninput=setAB;$('#untouch').onclick=setAB;
+$('#touch').onclick=()=>{if(touched)return;const m=(A+B)/2,d=Math.abs(A-m);touched=true;
+  $('#msg2').className='r ok';$('#msg2').textContent=d===0?"Zaryadlar teng — elektronlar o'tmadi. Yig'indi o'zgarmadi.":`Elektronlar ${A>B?'2-jismdan 1-jismga':'1-jismdan 2-jismga'} o'tdi (${uz(d,d%1?1:0)} nC). Yig'indi o'zgarmadi: ${uz(A+B,(A+B)%1?1:0)} nC.`;
+  A=B=m;r2();};
+
+// ===== 2-bo'lim: diskretlik =====
+let n=0;const E=1.6;
+function r3(){$('#nn').textContent=n;const q=-n*E;$('#qq').textContent=(q===0?'0':uz(q,1)+'·10⁻¹⁹ C')+(n?` = ${-n}·e`:'');
+  const sg=n>0?'−':'+';$('#dots').textContent=n?sg.repeat(Math.min(Math.abs(n),60))+(Math.abs(n)>60?' …':''):'Jism neytral';$('#dots').style.color=n>0?css('--mn'):css('--pl');}
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n+=+b.dataset.n;$('#msg3').textContent='';r3();});
+$('#half').onclick=()=>{$('#msg3').className='r no';$('#msg3').textContent="Mumkin emas! Elektronning bo'lagi yo'q — zaryad faqat e ning butun karralisi.";};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const v=parseFloat($('#'+b.dataset.c).value.replace(',','.')),r=$('#'+b.dataset.c+'r'),ok=Math.abs(v-b.dataset.a)<.01;
+  r.className='r '+(ok?'ok':'no');r.textContent=ok?"To'g'ri!":"Noto'g'ri. q = n·e formulasini qo'llang.";});
+
+// ===== 3-bo'lim: Kulon qonuni =====
+const S1=$('#q1'),S2=$('#q2'),SR=$('#r');let mov=false;
+const Fr=r=>9e9*Math.abs(S1.value*S2.value)*1e-18/((r/100)**2);
+const fmtF=F=>F>=1?uz(F)+' N':F>=1e-3?uz(F*1e3)+' mN':uz(F*1e6)+' µN';
+function r4(){$('#w1').textContent=S1.value;$('#w2').textContent=S2.value;$('#w3').textContent=uz(SR.value,1);
+  const F=Fr(+SR.value),p=S1.value*S2.value;
+  $('#Fout').textContent='F = '+fmtF(F);
+  $('#kind').textContent=p>0?'Bir xil ishora: zaryadlar itarishadi.':p<0?'Har xil ishora: zaryadlar tortishadi.':'Zaryadlardan biri nol: kuch yo\'q.';
+  const r=+SR.value;$('#dbl').textContent=p===0?'':(2*r<=20?`r = ${uz(r,1)} sm → ${uz(2*r,1)} sm bo'lsa: F = ${fmtF(F)} → ${fmtF(Fr(2*r))} (4 marta kamayadi)`:`r ni 2 marta oshirsangiz, F 4 marta kamayadi (r ≤ 10 sm tanlang).`);}
+[S1,S2,SR].forEach(s=>s.oninput=()=>{mov=false;r4();});
+$('#go').onclick=()=>mov=true;$('#stop').onclick=()=>mov=false;
+function draw4(){const g=$('#c4').getContext('2d');g.clearRect(0,0,340,150);
+  if(mov){const p=S1.value*S2.value,F=Fr(+SR.value);if(p===0)mov=false;else{const nr=+SR.value+(p>0?1:-1)*Math.min(.3,.03+F*300);
+    if(nr>=20||nr<=1)mov=false;SR.value=cl(nr,1,20);r4();}}
+  const r=+SR.value,X1=170-r*7,X2=170+r*7;
+  const p=S1.value*S2.value,F=Fr(r),L=cl(F*1e6*.4,4,90),dir=p>0?1:-1;
+  if(p!==0){arrow(g,X1,60,dir>0?Math.PI:0,L+14,css('--tx'));arrow(g,X2,60,dir>0?0:Math.PI,L+14,css('--tx'));}
+  ball(g,X1,60,14,+S1.value);ball(g,X2,60,14,+S2.value);
+  g.strokeStyle=css('--mu');g.lineWidth=1.5;g.beginPath();g.moveTo(X1,115);g.lineTo(X2,115);g.stroke();
+  g.fillStyle=css('--mu');g.font='13px sans-serif';g.textAlign='center';g.fillText(`r = ${uz(r,1)} sm`,170,136);}
+function draw5(){const g=$('#c5').getContext('2d');g.clearRect(0,0,340,200);
+  const L=42,R=328,T=14,Bt=160,F1=Fr(1),tx=r=>L+(r-1)/19*(R-L),ty=F=>Bt-F/F1*(Bt-T);
+  g.strokeStyle=css('--mu');g.lineWidth=1.5;g.beginPath();g.moveTo(L,T);g.lineTo(L,Bt);g.lineTo(R,Bt);g.stroke();
+  g.fillStyle=css('--mu');g.font='12px sans-serif';g.textAlign='center';[1,5,10,15,20].forEach(v=>g.fillText(v,tx(v),Bt+16));
+  g.fillText('r, sm',R-14,Bt+34);g.textAlign='left';g.fillText('F',L+6,T+8);
+  if(F1===0){g.fillText("Zaryadlar noldan farqli bo'lsin",60,90);return;}
+  g.strokeStyle=css('--pl');g.lineWidth=2.5;g.beginPath();for(let r=1;r<=20;r+=.25){const x=tx(r),y=ty(Fr(r));r===1?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();
+  const r=+SR.value;g.fillStyle=css('--tx');g.beginPath();g.arc(tx(r),ty(Fr(r)),6,0,7);g.fill();
+  if(2*r<=20){g.strokeStyle=css('--mn');g.lineWidth=2.5;g.beginPath();g.arc(tx(2*r),ty(Fr(2*r)),6,0,7);g.stroke();}}
+
+// ===== Asosiy sikl =====
+function loop(){draw1();draw2();draw4();draw5();requestAnimationFrame(loop)}
+setAB();r3();r4();loop();
+</script></body></html>
