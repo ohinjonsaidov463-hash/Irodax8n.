@@ -62,12 +62,11 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:14px}
 <footer id="foot"></footer>
 </div>
 <script>
-var OWNER="", REPO="";   /* GitHub Pages’da egasi va repo nomi o‘zi aniqlanadi */
+var OWNER="", REPO="";
+<varGitHub Pages’da egasi va repo nomi o‘zi aniqlanadi */
 var K=function(x,d){return (+x).toFixed(d===undefined?2:d).replace(".",",");};
 var ARROW='<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#f59e0b"/></marker></defs>';
-var MAT=[["Mis",0.017],["Alyuminiy",0.028],["Volfram",0.055],["Temir",0.10],["Nikelin",0.40],["Nixrom",1.10]];
-
-/* c: boshqaruvlar [id, nom, min, max, boshlang‘ich, qadam]  yoki  [id, nom, "sel", variantlar, indeks]
+var MAT=[["Mis",0.017],["Alyuminiy",0.028],["Volfram",0.055],["Temir",0.10],["Nikelin",0.40],["Nixrom",1.10]]<c: boshqaruvlar [id, nom, min, max, boshlang‘ich, qadam]  yoki  [id, nom, "sel", variantlar, indeks]
    f: hisoblash → [SVG, [natija qatorlari]] */
 var T=[
 {k:"zaryad|kulon",n:"Elektr zaryadi. Kulon qonuni",a:"#dc2626",b:"#2563eb",
@@ -149,9 +148,7 @@ function nice(n){var v="",s=stem(n),m=s.match(/\s*\((\d+)\)\s*$/);if(m){v=m[1];s
   s=s.replace(/[_-]+/g," ").trim();return [s.charAt(0).toUpperCase()+s.slice(1),v];}
 function cardOf(n){var s=stem(n).toLowerCase();if(/^index/.test(s))return 6;
   for(var i=0;i<5;i++)if(new RegExp(T[i].k).test(s))return i;
-  return new RegExp(N.k).test(s)?5:6;}
-
-function sim(t){
+  return new RegExp(N.k).test(s)?5:6;}function sim(t){
   var box=el("div","sim"),v={},out=el("div","out"),svg=el("div");
   t.c.forEach(function(c){
     var w=el("div","ctl"),lab=el("label","",c[1]),val=el("b");w.appendChild(lab);w.appendChild(val);
@@ -162,7 +159,6 @@ function sim(t){
     box.appendChild(w);});
   function draw(){var o=t.g(v);svg.innerHTML='<svg viewBox="0 0 300 120" role="img" aria-label="Simulyatsiya">'+o[0]+'</svg>';out.textContent="";o[1].forEach(function(x){out.appendChild(el("div","",x));});}
   box.insertBefore(svg,box.firstChild);box.appendChild(out);draw();return box;}
-
 function renderAll(q){
   var L=document.getElementById("allList"),ul=el("ul"),n=0;L.textContent="";
   files.slice().sort(function(a,b){return a.name.localeCompare(b.name,"uz",{numeric:true});}).forEach(function(f){
@@ -187,10 +183,8 @@ function render(){
       d1.addEventListener("toggle",function(){if(d1.open&&!done){done=1;d1.appendChild(sim(t));}});c.appendChild(d1);}
     var d=el("details");d.open=!!q&&vis.length>0;d.appendChild(el("summary","","Darslar ro‘yxati"));
     if(!vis.length)d.appendChild(el("p","none","Hozircha fayl yo‘q."));
-    else{var ul=el("ul");vis.forEach(function(f){var li=el("li"),a=el("a");a.href=encodeURIComponent(f.name);a.textContent=f.t;if(f.v)a.appendChild(el("small","","nusxa "+f.v));li.appendChild(a);ul.appendChild(li);});d.appendChild(ul);}
-
-c.appendChild(d);g.appendChild(c);});
-}
+    else{var ul=el("ul");vis.forEach(function(f){var li=el("li"),a=el("a");a.href=encodeURIComponent(f.name);a.textContent=f.t;if(f.v)a.appendChild(el("small","","nusxa "+f.v));li.appendChild(a);ul.appendChild(li);});d.appendChild(ul);
+c.appendChild(d);g.appendChild(c);});}
 function setup(names,note){
   files=names.filter(function(n){return /\.html?$/i.test(n)&&n.toLowerCase()!=="index.html";}).map(function(n){var t=nice(n);return {name:n,t:t[0],v:t[1],c:cardOf(n)};});
   document.getElementById("foot").textContent=note;render();}
